@@ -70,6 +70,18 @@ nav a.l:hover{color:#fff}
 .app:hover .ic{transform:translateY(-4px) rotate(-3deg)}
 .app span{font-size:11.5px;color:#cfe0e8;white-space:nowrap}
 .works .cap{color:#9fc0cc;font-size:14px;margin-top:4px}
+/* GPS cursor: amber point of light with a pulsing ring (mouse/trackpad only) */
+.gps{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;opacity:0;transition:opacity .25s}
+.gps.on{opacity:1}
+.gps .dot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#ffd68c;box-shadow:0 0 0 2px #fff8e6,0 0 14px 4px rgba(255,186,92,.85),0 0 34px 10px rgba(255,186,92,.35);transition:transform .2s}
+.gps .ring{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:1.5px solid rgba(255,186,92,.7);background:radial-gradient(circle,rgba(255,186,92,.18),rgba(255,186,92,0) 70%);transition:width .25s,height .25s,margin .25s,border-color .25s,background .25s}
+.gps .ring::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;border:1.5px solid rgba(255,186,92,.6);animation:ping 1.8s ease-out infinite}
+.gps.hot .ring{width:64px;height:64px;margin:-32px 0 0 -32px;border-color:#ffba5c;background:radial-gradient(circle,rgba(255,186,92,.28),rgba(255,186,92,0) 70%)}
+.gps.hot .dot{transform:scale(.7)}
+.gps.text{opacity:0}
+@keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(2.1);opacity:0}}
+@media(hover:hover) and (pointer:fine){html.gpscur,html.gpscur a,html.gpscur button,html.gpscur summary,html.gpscur .btn{cursor:none}}
+@media(prefers-reduced-motion:reduce){.gps .ring::after{animation:none}}
 @keyframes slide{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;justify-content:center;width:auto}}
 .desk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:34px}
@@ -366,6 +378,35 @@ footer a{color:#cfe0e8}
   ro.observe(s);
   const tick = () => { t += .01; draw(); raf = requestAnimationFrame(tick); };
   if (!still) raf = requestAnimationFrame(tick);
+}
+</script>
+<div class="gps" aria-hidden="true"><div class="ring"></div><div class="dot"></div></div>
+<script>
+{
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const el = document.querySelector(".gps");
+  if (fine && el) {
+    document.documentElement.classList.add("gpscur");
+    const dot = el.querySelector(".dot"), ring = el.querySelector(".ring");
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let x = -100, y = -100, rx = x, ry = y;
+    addEventListener("pointermove", (e) => {
+      x = e.clientX; y = e.clientY; el.classList.add("on");
+      const t = e.target.closest("a, button, summary, input, textarea, select, [role=button]");
+      el.classList.toggle("hot", !!t && !t.matches("input, textarea, select"));
+      el.classList.toggle("text", !!t && t.matches("input, textarea, select"));
+    }, { passive: true });
+    document.addEventListener("mouseleave", () => el.classList.remove("on"));
+    addEventListener("pointerdown", () => el.classList.add("down"));
+    addEventListener("pointerup", () => el.classList.remove("down"));
+    const loop = () => {
+      rx += (x - rx) * (still ? 1 : 0.18); ry += (y - ry) * (still ? 1 : 0.18);
+      dot.style.transform = `translate(${x}px, ${y}px)` + (el.classList.contains("down") ? " scale(1.6)" : el.classList.contains("hot") ? " scale(.7)" : "");
+      ring.style.transform = `translate(${rx}px, ${ry}px)`;
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
 }
 </script>
 </body>
