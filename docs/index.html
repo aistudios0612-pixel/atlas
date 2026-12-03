@@ -269,7 +269,7 @@ footer a{color:#cfe0e8}
   // Checkout links from Lemon Squeezy (Products › Share). Leave empty to show "Checkout opens soon".
   const CHECKOUT = { monthly: "", lifetime: "" };
   // Download links for the computer apps. Leave empty to show "Download coming soon".
-  const DOWNLOAD = { mac: "https://github.com/aistudios0612-pixel/atlas/releases/download/desktop-v1.0/Atlas-for-Mac.dmg", windows: "" };
+  const DOWNLOAD = { mac: "https://github.com/aistudios0612-pixel/atlas/releases/download/desktop-v1.0/Atlas-for-Mac.dmg", windows: "https://github.com/aistudios0612-pixel/atlas/releases/download/desktop-v1.0/Atlas-Setup.exe" };
   for (const a of document.querySelectorAll("a[data-dl]")) {
     const url = DOWNLOAD[a.dataset.dl];
     if (url) { a.href = url; a.removeAttribute("aria-disabled"); a.classList.add("main"); a.textContent = a.dataset.dl === "mac" ? "Download for Mac" : "Download for Windows"; }
