@@ -1,0 +1,55 @@
+{
+  "name": "Atlas",
+  "identifier": "app.atlas.source",
+  "subtitle": "Put your iPhone anywhere on the map",
+  "description": "Set your iPhone's location from the phone itself. Jump to any address, or drive and walk real routes at real speeds. Free for 3 hours a day; Atlas Pro adds unlimited time, long routes, stops, automatic speed limits, live traffic and natural movement.\n\nNeeds iOS 27, Developer Mode and the free LocalDevVPN app. Use it for testing, demos and privacy; other apps may not allow location changing.",
+  "iconURL": "https://raw.githubusercontent.com/aistudios0612-pixel/atlas/main/icon.png",
+  "headerURL": "https://raw.githubusercontent.com/aistudios0612-pixel/atlas/main/header.jpg",
+  "tintColor": "#29949E",
+  "featuredApps": [
+    "com.maninder.locationstudio"
+  ],
+  "apps": [
+    {
+      "name": "Atlas",
+      "bundleIdentifier": "com.maninder.locationstudio",
+      "developerName": "Atlas",
+      "subtitle": "Location, routes and natural movement",
+      "localizedDescription": "Set your iPhone's location from the phone itself. Jump to any address, or drive and walk real routes at real speeds. Free for 3 hours a day; Atlas Pro adds unlimited time, long routes, stops, automatic speed limits, live traffic and natural movement.\n\nNeeds iOS 27, Developer Mode and the free LocalDevVPN app. Use it for testing, demos and privacy; other apps may not allow location changing.",
+      "iconURL": "https://raw.githubusercontent.com/aistudios0612-pixel/atlas/main/icon.png",
+      "tintColor": "#29949E",
+      "category": "utilities",
+      "screenshots": [
+        "https://raw.githubusercontent.com/aistudios0612-pixel/atlas/main/shot-auto.jpg",
+        "https://raw.githubusercontent.com/aistudios0612-pixel/atlas/main/shot-walk.jpg",
+        "https://raw.githubusercontent.com/aistudios0612-pixel/atlas/main/shot-wander.jpg"
+      ],
+      "versions": [
+        {
+          "version": "1.0",
+          "buildVersion": "1",
+          "date": "2026-12-03",
+          "localizedDescription": "Speed limits, live traffic, walking routes, natural movement, search as you type, and a simpler route screen with a Back button.",
+          "downloadURL": "https://github.com/aistudios0612-pixel/atlas/releases/download/v1.0/Atlas.ipa",
+          "size": 6273797,
+          "minOSVersion": "26.6"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSFaceIDUsageDescription": "Unlock location simulation controls.",
+          "NSLocalNetworkUsageDescription": "Atlas connects to this iPhone's own developer service (through LocalDevVPN) and, in Mac mode, to the bridge on your Mac.",
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "Keeps a running simulation going while the app is in the background.",
+          "NSLocationWhenInUseUsageDescription": "Shows the location iOS currently reports, and keeps a running simulation going while the app is in the background."
+        }
+      },
+      "version": "1.0",
+      "versionDate": "2026-12-03",
+      "versionDescription": "Speed limits, live traffic, walking routes, natural movement, search as you type, and a simpler route screen with a Back button.",
+      "downloadURL": "https://github.com/aistudios0612-pixel/atlas/releases/download/v1.0/Atlas.ipa",
+      "size": 6273797
+    }
+  ],
+  "news": []
+}
