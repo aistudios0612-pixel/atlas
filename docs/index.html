@@ -68,6 +68,9 @@ nav a.l:hover{color:#fff}
 .app .ic{width:72px;height:72px;border-radius:18px;display:grid;place-items:center;box-shadow:0 8px 18px rgba(11,26,46,.16),inset 0 0 0 1px rgba(255,255,255,.25);transition:transform .25s}
 .app:hover .ic{transform:translateY(-4px) rotate(-3deg)}
 .app .ic svg{width:36px;height:36px;color:#fff}
+.app .ic.img{overflow:hidden;background:#fff}
+.app .ic.img img{width:100%;height:100%}
+.app.tested span{color:var(--ink);font-weight:600}
 .app span{font-size:12px;color:var(--soft);white-space:nowrap}
 .works .cap{color:var(--soft);font-size:15px;max-width:40em;margin:6px auto 0}
 @keyframes slide{to{transform:translateX(-50%)}}
@@ -157,7 +160,7 @@ footer a{color:#cfe0e8}
 <section class="works band" aria-label="Apps that use location">
   <div class="hand">works literally anywhere<svg viewBox="0 0 46 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 3c-6 16 2 32 26 44"/><path d="M24 47l12 0-3-11"/></svg></div>
   <div class="strip"><div class="track" id="track"></div></div>
-  <p class="cap">Maps, weather, photos, fitness, shopping, check-ins, or the app you're building: apps that ask your iPhone where it is see the place you picked. Some apps also check in other ways, so try the ones that matter to you.</p>
+  <p class="cap"><strong style="color:var(--ink)">Tested on iOS 27 with Snapchat, Find My and Life360.</strong> Maps, weather, photos, check-ins, or the app you're building: apps that ask your iPhone where it is see the place you picked.</p>
 </section>
 
 <section class="band" id="features"><div class="wrap">
@@ -325,8 +328,11 @@ footer a{color:#cfe0e8}
     ["Events", "#ec4899,#be185d", "M5 6h14v14H5zM5 10h14M9 3v4m6-4v4"],
     ["Your app", "#29949e,#1d737b", "M8 8 4 12l4 4m8-8 4 4-4 4M13 6l-2 12"],
   ];
+  const real = [["Snapchat", "app-snapchat.png"], ["Find My", "app-findmy.png"], ["Life360", "app-life360.png"]];
+  const realTile = ([n, src]) => `<div class="app tested"><div class="ic img"><img src="${src}" alt="${n}" width="72" height="72"></div><span>${n}</span></div>`;
   const tile = ([n, g, d]) => { const [a, b] = g.split(","); return `<div class="app"><div class="ic" style="background:linear-gradient(145deg,${a},${b})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></div><span>${n}</span></div>`; };
-  const once = apps.map(tile).join("");
+  const mixed = []; apps.forEach((a, i) => { if (i % 3 === 0 && real[i / 3]) mixed.push(realTile(real[i / 3])); mixed.push(tile(a)); });
+  const once = mixed.join("");
   document.getElementById("track").innerHTML = once + once.replace(/<div class="app">/g, '<div class="app" aria-hidden="true">');
   document.getElementById("feat").innerHTML = feats.map(([d, t, p]) =>
     `<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg><h3>${t}</h3><p>${p}</p></div>`).join("");
@@ -343,6 +349,7 @@ footer a{color:#cfe0e8}
     ["Will the Windows version show live traffic?", "No. Atlas for Windows uses OpenStreetMap for maps, search and routes, which has no live traffic. Atlas for Mac and the iPhone app use Apple Maps with live traffic."],
     ["What does it need?", "An iPhone on iOS 27 with Developer Mode on. The iPhone app also needs the free LocalDevVPN app. The computer apps need macOS 26 or later, or Windows 10 or 11 with Apple Devices. Maps, routes and speed limits need internet."],
     ["Does closing the app put my real location back?", "No. The last simulated spot stays until you tap Restore GPS or restart the iPhone. Routes stop if you swipe Atlas away, but keep running in the background and on the lock screen."],
+    ["Does it work with Snapchat, Find My and Life360?", "Yes. We've tested all three on iOS 27: they show the location you set in Atlas. Apps can change how they check location in an update, so if one matters a lot to you, try it on the free plan first."],
     ["Can I use it with games or other apps?", "Many apps and games ban location changing in their rules and can suspend accounts. That's your responsibility. Atlas is meant for app testing, demos and privacy, not for deceiving people or breaking the law."],
     ["What if an iOS update breaks it?", "Apple can change how developer features work at any time. We'll try to update Atlas quickly, but we can't promise every iOS version will work."],
     ["What data does Atlas collect?", "None about you. There's no account. Your places stay on your device. To read speed limits, the shape of your route is sent to OpenStreetMap services; on Windows, searches and routes also go to OpenStreetMap services. Your licence key is checked with our payment provider, and an Apple ID you enter in the computer app goes only to Apple."],
