@@ -26,12 +26,12 @@
       ],
       "versions": [
         {
-          "version": "1.0",
-          "buildVersion": "1",
-          "date": "2026-12-03",
-          "localizedDescription": "Speed limits, live traffic, walking routes, natural movement, search as you type, and a simpler route screen with a Back button.",
-          "downloadURL": "https://github.com/aistudios0612-pixel/atlas/releases/download/v1.0/Atlas.ipa",
-          "size": 6273797,
+          "version": "1.1",
+          "buildVersion": "2",
+          "date": "2026-12-07",
+          "localizedDescription": "New Appearance screen: themes and 8 app icons, including a discreet one. Choose the app's name when installing from a computer. Invite friends (switches on with licence sales). Clearer help when LocalDevVPN can't connect: Airplane Mode with Wi-Fi on works, and you can turn Airplane Mode off once connected.",
+          "downloadURL": "https://github.com/aistudios0612-pixel/atlas/releases/download/v1.1/Atlas.ipa",
+          "size": 9576329,
           "minOSVersion": "26.6"
         }
       ],
@@ -44,11 +44,11 @@
           "NSLocationWhenInUseUsageDescription": "Shows the location iOS currently reports, and keeps a running simulation going while the app is in the background."
         }
       },
-      "version": "1.0",
-      "versionDate": "2026-12-03",
-      "versionDescription": "Speed limits, live traffic, walking routes, natural movement, search as you type, and a simpler route screen with a Back button.",
-      "downloadURL": "https://github.com/aistudios0612-pixel/atlas/releases/download/v1.0/Atlas.ipa",
-      "size": 6273797
+      "version": "1.1",
+      "versionDate": "2026-12-07",
+      "versionDescription": "New Appearance screen: themes and 8 app icons, including a discreet one. Choose the app's name when installing from a computer. Invite friends (switches on with licence sales). Clearer help when LocalDevVPN can't connect: Airplane Mode with Wi-Fi on works, and you can turn Airplane Mode off once connected.",
+      "downloadURL": "https://github.com/aistudios0612-pixel/atlas/releases/download/v1.1/Atlas.ipa",
+      "size": 9576329
     }
   ],
   "news": []
